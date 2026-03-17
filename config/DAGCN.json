@@ -13,7 +13,7 @@
     "lag": 12,
     "period": 288,
     "sparsity": 0.01,
-    "pe_dim": 16,
+    "pe_dim": 8,
 
     "hidden_dims": [[64, 64, 64], [64, 64, 64], [64, 64, 64]],
     "first_layer_embedding_size": 64,
@@ -27,7 +27,7 @@
 
     "train_loss": "mae",
     "clip": 10,
-    "epochs": 50,
+    "epochs": 200,
     "seed": 54321,
     "log_interval": 2000,
     "optim": "adam",

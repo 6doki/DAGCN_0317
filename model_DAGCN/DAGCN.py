@@ -59,7 +59,7 @@ class AdvancedDataEmbedding(nn.Module):
     包含：Input Projection + Laplacian PE + Learnable Temporal/Spatial Embedding
     """
 
-    def __init__(self, input_dim, embed_dim, adj_mx, num_nodes, pe_dim=16,dropout=0.1):
+    def __init__(self, input_dim, embed_dim, adj_mx, num_nodes, pe_dim=8,dropout=0.1):
         super(AdvancedDataEmbedding, self).__init__()
 
         # 1. 原始输入投影 (1 -> 64)
@@ -647,7 +647,7 @@ class DAGCN(nn.Module):
         horizon = self.config.get("horizon", 24)    # 12 输出的预测时间步长
         strides = self.config.get("strides", 4)  # 4 滑动窗口步长 用于控制每次处理的时间步数量
         # pe_dim = self.config.get("pe_dim", 8)
-        pe_dim = self.config.get("pe_dim", 16)
+        pe_dim = self.config.get("pe_dim", 8)
         # pattern = self.data_feature["pattern"]
 
         # 将局部变量存储为实例属性

@@ -1,12 +1,8 @@
 import os
-import pandas as pd
 import numpy as np
-import pickle
 import torch
-import time
-from torch.autograd import Variable
 
-from Data.dataset.multi_step_dataset import MultiStepDataset
+from Data_operation.multi_step_dataset import MultiStepDataset
 
 
 def gen_data(data, ntr, N):

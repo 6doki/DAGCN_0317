@@ -314,6 +314,25 @@ class Evaluator(object):
             scores['MAE']['all'] = mae_np(output, groud_truth)
             scores["node_pcc"]['all'] = node_pcc_np(output, groud_truth)
             scores['CORR']['all'] = corr_np(output, groud_truth)
+
+        # print("\n" + "=" * 40)
+        # print("针对双流架构优势的各步长衰减分析 (15min, 30min, 60min)")
+        # print("=" * 40)
+        #
+        # key_steps = [2, 5, 11]  # 对应 15min, 30min, 60min (索引从0开始)
+        # metric_types = ['masked_MAE', 'masked_RMSE', 'masked_MAPE'] if bool(mask) else ['MAE', 'RMSE', 'masked_MAPE']
+        #
+        # for step in key_steps:
+        #     horizon_key = f'horizon-{step}'
+        #     # 确保该步长存在（防止某些测试集步长不足）
+        #     if horizon_key in scores[metric_types[0]]:
+        #         time_min = (step + 1) * 5
+        #         print(f"[未来 {time_min} 分钟预测 (Step {step + 1})]")
+        #         for m in metric_types:
+        #             val = scores[m][horizon_key]
+        #             print(f"  - {m}: {val:.4f}")
+        # print("=" * 40 + "\n")
+
         return scores
 
     def evaluate(self, output, groud_truth):  # 确保输入的张量为numpy数组，再调用_evaluate方法进行评估
